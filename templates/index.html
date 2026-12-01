@@ -4,66 +4,137 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IMMO</title>
-
+    <title>Log-In | Connexion</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-
 <body>
 
-    <div class="login-container">
+    <header class="navbar">
+        <a href="/" class="logo">
+            <span class="logo-icon">🔐</span>
+            <span>Log<span class="blue">-In</span></span>
+        </a>
 
-        <h2>Connexion</h2>
-<p>Bienvenue sur notre application !</p>
-      {% for category, message in get_flashed_messages(with_categories=true) %}
-    <p class="{{ category }}">{{ message }}</p>
-{% endfor %}
-        <form action="{{ url_for('login') }}" method="POST">
+        <nav>
+            <a href="/" class="active">Accueil</a>
+            <a href="#about">À propos</a>
+            <a href="#help">Aide</a>
+        </nav>
 
-            <div class="input-group">
-                <label for="email">Adresse e-mail</label>
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    placeholder="exemple@domaine.com"
-                    required
-                >
+        <a href="/register" class="nav-button">Créer un compte</a>
+    </header>
+
+    <main class="main-container">
+
+        <section class="hero">
+            <span class="eyebrow">BIENVENUE CHEZ LOG-IN</span>
+
+            <h1>
+                Bienvenue sur<br>
+                notre <span>espace</span>
+            </h1>
+
+            <p class="hero-description">
+                Connectez-vous pour accéder à votre compte,
+                gérer vos informations et profiter de nos services.
+            </p>
+
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Sécurité renforcée</h3>
+                    <p>Vos données sont protégées.</p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Accès rapide</h3>
+                    <p>Une expérience simple et rapide.</p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">🎧</div>
+                    <h3>Support dédié</h3>
+                    <p>Une assistance à votre écoute.</p>
+                </div>
             </div>
 
-            <div class="input-group">
-                <label for="password">Mot de passe</label>
-                <input
-                    type="password"
-                    id="password"
-                    name="password"
-                    placeholder="••••••••"
-                    minlength="8"
-                    required
-                >
+            <div class="welcome-banner">
+                <span class="rocket">🚀</span>
+                <div>
+                    <strong>Rejoignez-nous dès aujourd'hui !</strong>
+                    <p>Une expérience simple, rapide et sécurisée.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="login-card">
+            <div class="card-heading">
+                <span class="card-label">VOTRE ESPACE PERSONNEL</span>
+                <h2>Se connecter</h2>
+                <p>Accédez à votre compte en toute sécurité</p>
             </div>
 
-            <div class="options">
-                <label>
-                    <input type="checkbox" name="remember">
-                    Se souvenir de moi
-                </label>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="flash-message {{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
 
-                <a href="#">Mot de passe oublié ?</a>
+            <form action="/login" method="POST">
+
+                <div class="form-group">
+                    <label for="email">Adresse e-mail</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="exemple@email.com"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Mot de passe</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Entrez votre mot de passe"
+                        required
+                    >
+                </div>
+
+                <div class="form-options">
+                    <label class="remember">
+                        <input type="checkbox" name="remember">
+                        <span>Se souvenir de moi</span>
+                    </label>
+                    <a href="#help">Besoin d'aide ?</a>
+                </div>
+
+                <button type="submit" class="login-button">
+                    Se connecter <span>→</span>
+                </button>
+            </form>
+
+            <div class="register-link">
+                Vous n'avez pas de compte ?
+                <a href="/register">Créer un compte</a>
             </div>
+        </section>
 
-            <button type="submit" class="btn-login">
-                Se connecter
-            </button>
+    </main>
 
-        </form>
-
-        <div class="register-link">
-            Pas encore de compte ?
-            <a href="{{ url_for('register') }}">S'inscrire</a>
-        </div>
-
-    </div>
+    <footer class="footer" id="about">
+        <p>© 2026 <strong>Log-In</strong>. Tous droits réservés.</p>
+        <p>Un projet simple et moderne <span>♥</span></p>
+        <a href="#help" id="help">Contact / Aide</a>
+    </footer>
 
 </body>
 </html>
