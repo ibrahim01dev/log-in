@@ -15,15 +15,13 @@ app = Flask(__name__)
 app.secret_key = os.getenv("SECRET_KEY")
 
 
-# Connexion PostgreSQL
+
+# Connexion PostgreSQL Neon
 def get_db_connection():
     return psycopg.connect(
-        dbname="login_db",
-        user="postgres",
-        password=os.getenv("DB_PASSWORD"),
-        host="localhost",
-        port="5432"
+        os.getenv("DATABASE_URL")
     )
+
 # Page de connexion
 @app.route("/")
 def home():
