@@ -4,15 +4,81 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome</title>
+    <title>Log-In | Bienvenue</title>
+
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <div class="login-container">
-        <h2>Welcome !</h2>
-        <p>Bienvenue {{ name }} !</p>
-        <p>Vous êtes connecté avec succès.</p>
-        <a href="{{ url_for('logout') }}">Se déconnecter</a>
-    </div>
+
+    <header class="navbar">
+        <a href="/" class="logo">
+            <span class="logo-icon">🔐</span>
+            <span>Log<span class="blue">-In</span></span>
+        </a>
+
+        <nav>
+            <a href="/" class="active">Accueil</a>
+        </nav>
+
+        <a href="{{ url_for('logout') }}" class="nav-button">
+            Déconnexion
+        </a>
+    </header>
+
+    <main class="main-container">
+
+        <section class="hero">
+            <span class="eyebrow">CONNEXION RÉUSSIE</span>
+
+            <h1>
+                Heureux de<br>
+                vous <span>revoir !</span>
+            </h1>
+
+            <p class="hero-description">
+                Votre connexion a été établie avec succès.
+                Vous pouvez maintenant profiter de votre espace personnel.
+            </p>
+
+            <div class="welcome-banner">
+                <span class="rocket">🎉</span>
+                <div>
+                    <strong>Bienvenue dans votre espace !</strong>
+                    <p>Nous sommes ravis de vous accueillir.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="login-card success-card">
+
+            <div class="success-icon">✓</div>
+
+            <div class="card-heading">
+                <span class="card-label">ESPACE PERSONNEL</span>
+                <h2>Bienvenue !</h2>
+                <p>Vous êtes connecté avec succès.</p>
+            </div>
+
+            <div class="user-info">
+                <span class="user-avatar">👤</span>
+                <div>
+                    <span class="info-label">Utilisateur connecté</span>
+                    <h3>{{ name }}</h3>
+                </div>
+            </div>
+
+            <a href="{{ url_for('logout') }}" class="logout-button">
+                Se déconnecter <span>→</span>
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 <strong>Log-In</strong>. Tous droits réservés.</p>
+        <p>Un projet simple et moderne <span>♥</span></p>
+    </footer>
+
 </body>
 </html>

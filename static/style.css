@@ -432,3 +432,77 @@ body {
         text-align: center;
     }
 }
+
+/* WELCOME PAGE */
+
+.success-card {
+    text-align: center;
+}
+
+.success-icon {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 25px;
+    border-radius: 50%;
+    background: #e2f8ed;
+    color: #159957;
+    display: grid;
+    place-items: center;
+    font-size: 38px;
+    font-weight: bold;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    text-align: left;
+    padding: 20px;
+    margin: 25px 0;
+    background: #f2f7ff;
+    border: 1px solid #e2ecfa;
+    border-radius: 15px;
+}
+
+.user-avatar {
+    width: 52px;
+    height: 52px;
+    background: #d9ebff;
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+}
+
+.info-label {
+    color: #71809b;
+    font-size: 12px;
+}
+
+.user-info h3 {
+    margin-top: 5px;
+    font-size: 18px;
+    color: #10234e;
+}
+
+.logout-button {
+    display: block;
+    width: 100%;
+    padding: 17px;
+    background: linear-gradient(110deg, #1768ed, #00a5f5);
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.logout-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(0, 116, 245, 0.25);
+}
+
+.logout-button span {
+    margin-left: 10px;
+    font-size: 20px;
+}

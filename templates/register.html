@@ -4,79 +4,149 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inscription</title>
+    <title>Log-In | Inscription</title>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 
-    <div class="login-container">
+    <header class="navbar">
+        <a href="/" class="logo">
+            <span class="logo-icon">🔐</span>
+            <span>Log<span class="blue">-In</span></span>
+        </a>
 
-        <h2>Créer un compte</h2>
-        {% with messages = get_flashed_messages() %}
-    {% for message in messages %}
-        <p style="color: red; margin-bottom: 15px;">
-            {{ message }}
-        </p>
-              {% endfor %}
-                 {% endwith %}
+        <nav>
+            <a href="/">Accueil</a>
+            <a href="/">Connexion</a>
+        </nav>
 
-        <form action="{{ url_for('register') }}" method="POST">
+        <a href="/" class="nav-button">Se connecter</a>
+    </header>
 
-            <div class="input-group">
-                <label for="name">Nom complet</label>
-                <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    placeholder="Votre nom complet"
-                    required>
+    <main class="main-container">
+
+        <section class="hero">
+            <span class="eyebrow">REJOIGNEZ LOG-IN</span>
+
+            <h1>
+                Créez votre<br>
+                <span>compte</span>
+            </h1>
+
+            <p class="hero-description">
+                Rejoignez notre espace personnel et profitez
+                d'une expérience simple, rapide et sécurisée.
+            </p>
+
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Sécurité</h3>
+                    <p>Vos informations sont protégées.</p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Simplicité</h3>
+                    <p>Créez votre compte facilement.</p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">👤</div>
+                    <h3>Personnel</h3>
+                    <p>Votre espace vous appartient.</p>
+                </div>
             </div>
 
-            <div class="input-group">
-                <label for="email">Adresse e-mail</label>
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    placeholder="exemple@domaine.com"
-                    required>
+            <div class="welcome-banner">
+                <span class="rocket">🚀</span>
+                <div>
+                    <strong>Commencez votre expérience !</strong>
+                    <p>Quelques informations suffisent pour commencer.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="login-card">
+
+            <div class="card-heading">
+                <span class="card-label">NOUVEAU MEMBRE</span>
+                <h2>Créer un compte</h2>
+                <p>Remplissez les informations ci-dessous</p>
             </div>
 
-            <div class="input-group">
-                <label for="password">Mot de passe</label>
-                <input
-                    type="password"
-                    id="password"
-                    name="password"
-                    placeholder="Minimum 8 caractères"
-                    minlength="8"
-                    required>
+            {% with messages = get_flashed_messages() %}
+                {% for message in messages %}
+                    <div class="flash-message error">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <form action="{{ url_for('register') }}" method="POST">
+
+                <div class="form-group">
+                    <label for="name">Nom complet</label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Votre nom complet"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Adresse e-mail</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="exemple@email.com"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Mot de passe</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Minimum 8 caractères"
+                        minlength="8"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm_password">Confirmer le mot de passe</label>
+                    <input
+                        type="password"
+                        id="confirm_password"
+                        name="confirm_password"
+                        placeholder="Confirmez votre mot de passe"
+                        minlength="8"
+                        required>
+                </div>
+
+                <button type="submit" class="login-button">
+                    Créer mon compte <span>→</span>
+                </button>
+
+            </form>
+
+            <div class="register-link">
+                Déjà un compte ?
+                <a href="{{ url_for('home') }}">Se connecter</a>
             </div>
 
-            <div class="input-group">
-                <label for="confirm_password">Confirmer le mot de passe</label>
-                <input
-                    type="password"
-                    id="confirm_password"
-                    name="confirm_password"
-                    placeholder="Confirmez votre mot de passe"
-                    minlength="8"
-                    required>
-            </div>
+        </section>
 
-            <button type="submit" class="btn-login">
-                S'inscrire
-            </button>
+    </main>
 
-        </form>
-
-        <div class="register-link">
-            Déjà un compte ?
-            <a href="{{ url_for('home') }}">Se connecter</a>
-        </div>
-
-    </div>
+    <footer class="footer">
+        <p>© 2026 <strong>Log-In</strong>. Tous droits réservés.</p>
+        <p>Un projet simple et moderne <span>♥</span></p>
+    </footer>
 
 </body>
 </html>
